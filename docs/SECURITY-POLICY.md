@@ -25,31 +25,52 @@ Explicitly **not** in the threat model: a rooted device with an unlocked bootloa
 
 ## 2. Absolute rules
 
-### 2.1 Banned dependencies (build fails)
+## 2.1 Third-party SDKs — the tiered rule
 
-`no-gms-check` matches **group prefixes** on the resolved compile and runtime classpaths, so transitives are caught:
+Replaces the flat "banned forever" list. Every app declares **one** mode in
+`nijatva-suite/tools/index-policy.json`; the index and `njqa` enforce that mode.
+
+| Mode | Meaning | Enforced how |
+|---|---|---|
+| **none** (default) | No Play Services, Firebase, Play Core, Tag Manager. Ads, analytics and Crashlytics are never allowed, in any mode. | `njqa` fails the APK; index refuses the entry |
+| **optional** | The shipped APK is clean. A separate `gms` build flavour may use Play Services for a feature that has no offline equivalent. Both flavours are indexed and labelled. | `njqa --gms optional` checks the main APK only |
+| **allowed** | The app uses Play Services by design. Its README, its index entry and its store listing must say so in the first paragraph. | `njqa --gms allowed` skips the GMS scan, still scans ads/analytics |
+
+### Always banned, every mode
+
+`com.google.android.ads`, `com.google.ads.mediation`, `com.google.android.tagmanager`,
+`com.crashlytics`, `com.amplitude`, `com.facebook.ads`, and anything that reports usage
+to a third party. Ads and analytics are the one line that does not move.
+
+### Choosing a mode
 
 ```
-com.google.android.gms          com.google.firebase
-com.google.android.play         com.google.android.ads
-com.google.android.tagmanager   com.crashlytics.sdk.android
-com.google.ads.mediation
+Feature needs Play Services?
+  ├── no  → mode "none"      (this is the suite's identity; keep it)
+  └── yes → is there an offline or self-hosted equivalent?
+             ├── yes → use it, stay "none"
+             └── no  → mode "optional" with a gms flavour, or "allowed" if the
+                       whole app depends on it. Never silently: the README says it.
 ```
 
-Also banned by policy even though a scanner cannot see them:
+### Known cases
 
-| Banned | Replacement |
-|---|---|
-| Firebase Cloud Messaging | UnifiedPush / ntfy / foreground WebSocket — most apps need no push at all |
-| Crashlytics, Firebase Analytics | Nothing, or self-hosted Sentry; local log export via `core:logging` |
-| AdMob / any ad SDK | Nothing. An ad SDK is a tracking SDK |
-| Play Core in-app updates | Own index (`nijatva-suite`) |
-| Play Services ML Kit | Bundled TFLite / whisper.cpp / Vosk, model shipped in the APK |
-| Google Maps SDK, FusedLocationProvider | osmdroid / MapLibre + OSM; `LocationManager`; manual city entry |
-| Google Sign-In | No account at all |
-| `MANAGE_EXTERNAL_STORAGE` | Storage Access Framework, Photo Picker |
-| `androidx.security:security-crypto` | `KeyGenerator` + `AndroidKeyStore` (AES-GCM), or DataStore with `datastore-tink`. All its APIs were deprecated April 2025 with no further releases |
-| NanoHTTPD | Embedded Ktor, or `ServerSocket` streaming into SAF |
+| Need | Offline-first answer | If GMS is unavoidable |
+|---|---|---|
+| Push notifications | UnifiedPush / ntfy / foreground WebSocket | FCM in the `gms` flavour |
+| Maps | MapLibre / osmdroid + OSM tiles | Google Maps SDK, mode `allowed` |
+| Location | `LocationManager` | FusedLocationProvider in `gms` flavour |
+| On-device ML | bundled TFLite / whisper.cpp / Vosk | Play-variant ML Kit, `gms` flavour |
+| Crash reporting | `core:logging` + local export | never — Crashlytics stays banned |
+| In-app updates | own index | never — Play Core stays banned in `none` |
+| Cast | — | Cast SDK, mode `allowed` |
+
+### What this costs
+
+- two builds, two index entries and double CI time for every `optional` app;
+- a second signing path if the flavours ship as separate APKs;
+- the word "no GMS" can no longer be a suite-wide claim. It becomes a per-app claim,
+  and the index carries the truth.
 
 ### 2.2 Binaries and secrets
 

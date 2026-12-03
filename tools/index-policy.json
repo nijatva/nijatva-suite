@@ -1,16 +1,39 @@
 {
   "minTargetSdk": 34,
 
-  "extraBannedDex": {
+  "gmsPolicy": {
+    "default": "none",
+    "modes": {
+      "none":     "No Play Services, Firebase, Play Core, ads or analytics. Enforced.",
+      "optional": "The main APK is clean. A separate 'gms' build flavour may use them; the index lists both.",
+      "allowed":  "This app uses Play Services by design. Its README and index entry must say so."
+    },
+    "apps": {
+      "com.nijatva.browser":   "none",
+      "com.nijatva.vault":     "none",
+      "com.nijatva.notes":     "none",
+      "com.nijatva.dialer":    "none",
+      "com.nijatva.contacts":  "none",
+      "com.nijatva.messages":  "none",
+      "com.nijatva.gallery":   "none",
+      "com.nijatva.file":      "none",
+      "com.nijatva.camera":    "none"
+    }
+  },
+
+  "bannedDex": {
+    "com/google/android/ads": "Mobile Ads",
+    "com/google/ads/mediation": "Ads mediation",
+    "com/amplitude": "Amplitude",
+    "com/facebook/ads": "Facebook Ads",
+    "com/crashlytics": "Crashlytics"
+  },
+
+  "bannedForModeNone": {
     "com/google/firebase": "Firebase",
     "com/google/android/gms": "Google Play Services",
     "com/google/android/play": "Play Core",
-    "com/google/android/ads": "Mobile Ads",
-    "com/google/android/tagmanager": "Tag Manager",
-    "com/crashlytics": "Crashlytics",
-    "com/google/ads/mediation": "Ads mediation",
-    "com/amplitude": "Amplitude",
-    "com/facebook/ads": "Facebook Ads"
+    "com/google/android/tagmanager": "Tag Manager"
   },
 
   "apps": {}
