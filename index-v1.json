@@ -2,6 +2,24 @@
   "apps": [
     {
       "categories": [],
+      "issueTracker": "https://github.com/nijatva/nijatva-calc/issues",
+      "license": "Apache-2.0",
+      "localized": {
+        "en-US": {
+          "description": "",
+          "name": "Calculator",
+          "summary": ""
+        }
+      },
+      "name": "Calculator",
+      "packageName": "com.nijatva.calc",
+      "sourceCode": "https://github.com/nijatva/nijatva-calc",
+      "suggestedVersionCode": 2,
+      "suggestedVersionName": "1.0.1",
+      "summary": ""
+    },
+    {
+      "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-contacts/issues",
       "license": "Apache-2.0",
       "localized": {
@@ -74,6 +92,42 @@
     }
   ],
   "packages": {
+    "com.nijatva.calc": [
+      {
+        "added": 1795001543,
+        "apkName": "com.nijatva.calc_2.apk",
+        "apkUrl": "https://github.com/nijatva/nijatva-calc/releases/download/v1.0.1/NijatvaCalculator-1.0.1-debug.apk",
+        "hash": "5e56d376b893da7394f7d67584997a2c97c2df424757acfb18f2c57d2e5b73e5",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [],
+        "packageName": "com.nijatva.calc",
+        "sig": "f55ce70fd7d0b74f5a2ab9e65ddd3fd5f7d10c59aa1a9f6d02ab231c1d7ca6b8",
+        "signer": "CN=Nijatva, OU=Debug, O=Nijatva, L=India, C=IN",
+        "size": 6448120,
+        "targetSdkVersion": 35,
+        "uses-permission": [],
+        "versionCode": 2,
+        "versionName": "1.0.1"
+      },
+      {
+        "added": 1794997724,
+        "apkName": "com.nijatva.calc_1.apk",
+        "apkUrl": "https://github.com/nijatva/nijatva-calc/releases/download/v1.0.0/NijatvaCalculator-1.0.0-debug.apk",
+        "hash": "a357019d447a5f44200f4930a869520c6784338a9a4e9866f6ce64c8cc3f55b6",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [],
+        "packageName": "com.nijatva.calc",
+        "sig": "f55ce70fd7d0b74f5a2ab9e65ddd3fd5f7d10c59aa1a9f6d02ab231c1d7ca6b8",
+        "signer": "CN=Nijatva, OU=Debug, O=Nijatva, L=India, C=IN",
+        "size": 6555664,
+        "targetSdkVersion": 35,
+        "uses-permission": [],
+        "versionCode": 1,
+        "versionName": "1.0.0"
+      }
+    ],
     "com.nijatva.contacts": [
       {
         "added": 1795007459,
@@ -267,7 +321,7 @@
     "description": "Local-first Android apps. No Google Play Services.",
     "maxAge": 0,
     "name": "Nijatva",
-    "timestamp": 1796740756258,
+    "timestamp": 1796835553435,
     "version": 1
   }
 }
