@@ -1,26 +1,24 @@
 {
   "minTargetSdk": 34,
-
   "gmsPolicy": {
     "default": "none",
     "modes": {
-      "none":     "No Play Services, Firebase, Play Core, ads or analytics. Enforced.",
+      "none": "No Play Services, Firebase, Play Core, ads or analytics. Enforced.",
       "optional": "The main APK is clean. A separate 'gms' build flavour may use them; the index lists both.",
-      "allowed":  "This app uses Play Services by design. Its README and index entry must say so."
+      "allowed": "This app uses Play Services by design. Its README and index entry must say so."
     },
     "apps": {
-      "com.nijatva.browser":   "none",
-      "com.nijatva.vault":     "none",
-      "com.nijatva.notes":     "none",
-      "com.nijatva.dialer":    "none",
-      "com.nijatva.contacts":  "none",
-      "com.nijatva.messages":  "none",
-      "com.nijatva.gallery":   "none",
-      "com.nijatva.file":      "none",
-      "com.nijatva.camera":    "none"
+      "com.nijatva.browser": "none",
+      "com.nijatva.vault": "none",
+      "com.nijatva.notes": "none",
+      "com.nijatva.dialer": "none",
+      "com.nijatva.contacts": "none",
+      "com.nijatva.messages": "none",
+      "com.nijatva.gallery": "none",
+      "com.nijatva.file": "none",
+      "com.nijatva.camera": "none"
     }
   },
-
   "bannedDex": {
     "com/google/android/ads": "Mobile Ads",
     "com/google/ads/mediation": "Ads mediation",
@@ -28,13 +26,38 @@
     "com/facebook/ads": "Facebook Ads",
     "com/crashlytics": "Crashlytics"
   },
-
   "bannedForModeNone": {
     "com/google/firebase": "Firebase",
     "com/google/android/gms": "Google Play Services",
     "com/google/android/play": "Play Core",
     "com/google/android/tagmanager": "Tag Manager"
   },
-
-  "apps": {}
+  "apps": {},
+  "networkPolicy": {
+    "$comment": "Every app declares what its network is for. A build fails when the declaration and the manifest disagree. 'none' means the app has no INTERNET permission at all.",
+    "modes": {
+      "none": "No INTERNET permission. Nothing leaves the device.",
+      "local": "LAN only, no internet. Reserved for a future sync.",
+      "on-demand": "Internet only while the user is using the feature. Never in the background.",
+      "background": "Internet without the user watching. Needs an explicit opt-in, and no app uses it yet."
+    },
+    "apps": {
+      "com.nijatva.browser": "on-demand",
+      "com.nijatva.translate": "on-demand",
+      "com.nijatva.photos": "on-demand",
+      "com.nijatva.appstore": "on-demand",
+      "com.nijatva.contacts": "on-demand",
+      "com.nijatva.notes": "none",
+      "com.nijatva.file": "none",
+      "com.nijatva.camera": "none",
+      "com.nijatva.dialer": "none",
+      "com.nijatva.messages": "none",
+      "com.nijatva.launcher": "none",
+      "com.nijatva.settings": "none",
+      "com.nijatva.vault": "none",
+      "com.nijatva.music.player": "none",
+      "com.nijatva.video.player": "none",
+      "com.nijatva.photo.editor": "none"
+    }
+  }
 }
