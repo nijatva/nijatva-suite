@@ -356,9 +356,9 @@ def app_entry(app: dict[str, Any], pkg: str, newest: dict[str, Any],
         "packageName": pkg,
         "name": name,
         "summary": summary,
-        # Every repository in the suite is GPL-3.0-only. The old default said Apache-2.0,
-        # so the index described a licence the repositories no longer carry.
-        "license": app.get("license", "GPL-3.0-only"),
+        # Every README in the suite says "version 3 or (at your option) any later version",
+        # which is GPL-3.0-or-later. The index said GPL-3.0-only, so the two disagreed.
+        "license": app.get("license", "GPL-3.0-or-later"),
         "sourceCode": f"https://github.com/{owner}/{app['repo']}" if app.get("repo") else "",
         "issueTracker": f"https://github.com/{owner}/{app['repo']}/issues" if app.get("repo") else "",
         "categories": app.get("categories", []),
