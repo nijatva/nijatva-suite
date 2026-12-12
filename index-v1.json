@@ -3,7 +3,7 @@
     {
       "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-calc/issues",
-      "license": "Apache-2.0",
+      "license": "GPL-3.0-only",
       "localized": {
         "en-US": {
           "description": "",
@@ -21,7 +21,7 @@
     {
       "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-contacts/issues",
-      "license": "Apache-2.0",
+      "license": "GPL-3.0-only",
       "localized": {
         "en-US": {
           "description": "",
@@ -39,7 +39,7 @@
     {
       "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-dialer/issues",
-      "license": "Apache-2.0",
+      "license": "GPL-3.0-only",
       "localized": {
         "en-US": {
           "description": "",
@@ -57,7 +57,7 @@
     {
       "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-messages/issues",
-      "license": "Apache-2.0",
+      "license": "GPL-3.0-only",
       "localized": {
         "en-US": {
           "description": "",
@@ -75,7 +75,7 @@
     {
       "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-photo-editor/issues",
-      "license": "Apache-2.0",
+      "license": "GPL-3.0-only",
       "localized": {
         "en-US": {
           "description": "",
@@ -304,7 +304,7 @@
     "description": "Local-first Android apps. No Google Play Services.",
     "maxAge": 0,
     "name": "Nijatva",
-    "timestamp": 1797018579846,
+    "timestamp": 1797053592045,
     "version": 1
   }
 }
