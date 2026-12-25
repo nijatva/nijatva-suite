@@ -89,6 +89,24 @@
       "suggestedVersionCode": 7,
       "suggestedVersionName": "1.6.0",
       "summary": ""
+    },
+    {
+      "categories": [],
+      "issueTracker": "https://github.com/nijatva/nijatva-notes/issues",
+      "license": "GPL-3.0-or-later",
+      "localized": {
+        "en-US": {
+          "description": "",
+          "name": "Notes",
+          "summary": ""
+        }
+      },
+      "name": "Notes",
+      "packageName": "in.nijatva.notes",
+      "sourceCode": "https://github.com/nijatva/nijatva-notes",
+      "suggestedVersionCode": 6,
+      "suggestedVersionName": "0.4.0",
+      "summary": ""
     }
   ],
   "packages": {
@@ -297,6 +315,25 @@
         "versionCode": 7,
         "versionName": "1.6.0"
       }
+    ],
+    "in.nijatva.notes": [
+      {
+        "added": 1798200317,
+        "apkName": "in.nijatva.notes_6.apk",
+        "apkUrl": "https://github.com/nijatva/nijatva-notes/releases/download/v0.4.0/app-release.apk",
+        "hash": "242cb9acbb358a4634686340a078571571ef940e39fa382e84612dfb020f4799",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [],
+        "packageName": "in.nijatva.notes",
+        "sig": "a57ae4b819c190eecd710c0a37e078e3052198c6ae795ac03057237c9f81a6ce",
+        "signer": "CN=Nijatva, O=Nijatva, L=India, C=IN",
+        "size": 718377,
+        "targetSdkVersion": 34,
+        "uses-permission": [],
+        "versionCode": 6,
+        "versionName": "0.4.0"
+      }
     ]
   },
   "repo": {
@@ -304,7 +341,7 @@
     "description": "Local-first Android apps. No Google Play Services.",
     "maxAge": 0,
     "name": "Nijatva",
-    "timestamp": 1798200324041,
+    "timestamp": 1798200507892,
     "version": 1
   }
 }
