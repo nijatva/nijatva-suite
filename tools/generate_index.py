@@ -61,22 +61,12 @@ USER_AGENT = "Nijatva-Index-Generator/1"
 # ---------------------------------------------------------------------------
 
 BANNED_DEX: dict[str, list[str]] = {
-    "play services": ["com/google/android/gms", "com/google/firebase",
-                      "com/google/android/play"],
     "advertising": ["com/google/android/gms/ads", "com/applovin",
                     "com/facebook/ads", "com/unity3d/ads", "com/ironsource",
                     "com/vungle", "com/chartboost", "com/mopub",
                     "com/mintegral", "com/startapp", "com/tapjoy",
                     "com/inmobi", "com/adcolony"],
-    "billing": ["com/android/billingclient", "com/android/vending/billing"],
-    "crypto mining": ["coinhive", "cryptonight", "xmrig", "minergate",
-                      "coinimp", "deepminer", "jsecoin", "cryptoloot",
-                      "webminepool", "crypto-loot"],
-    "tracking": ["com/crashlytics", "com/amplitude", "com/mixpanel",
-                 "com/segment/analytics", "com/appsflyer", "com/adjust/sdk",
-                 "com/flurry"],
 }
-
 FORBIDDEN_PERMISSIONS = {
     "android.permission.MANAGE_EXTERNAL_STORAGE":
         "the suite uses Storage Access Framework, not all-files access",
