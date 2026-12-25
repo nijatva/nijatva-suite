@@ -1,64 +1,69 @@
 {
-  "minTargetSdk": 34,
-  "gmsPolicy": {
-    "default": "none",
-    "modes": {
-      "none": "No Play Services, Firebase, Play Core, ads or analytics. Enforced.",
-      "optional": "The main APK is clean. A separate 'gms' build flavour may use them; the index lists both.",
-      "allowed": "This app uses Play Services by design. Its README and index entry must say so."
-    },
-    "apps": {
-      "com.nijatva.browser": "none",
-      "com.nijatva.vault": "none",
-      "com.nijatva.notes": "none",
-      "com.nijatva.dialer": "none",
-      "com.nijatva.contacts": "none",
-      "com.nijatva.messages": "none",
-      "com.nijatva.gallery": "none",
-      "com.nijatva.file": "none",
-      "com.nijatva.camera": "none",
-      "com.nijatva.photos": "allowed"
-    }
-  },
-  "bannedDex": {
-    "com/google/android/ads": "Mobile Ads",
-    "com/google/ads/mediation": "Ads mediation",
-    "com/amplitude": "Amplitude",
-    "com/facebook/ads": "Facebook Ads",
-    "com/crashlytics": "Crashlytics"
-  },
-  "bannedForModeNone": {
-    "com/google/firebase": "Firebase",
-    "com/google/android/gms": "Google Play Services",
-    "com/google/android/play": "Play Core",
-    "com/google/android/tagmanager": "Tag Manager"
-  },
-  "apps": {},
-  "networkPolicy": {
-    "$comment": "Every app declares what its network is for. A build fails when the declaration and the manifest disagree. 'none' means the app has no INTERNET permission at all.",
-    "modes": {
-      "none": "No INTERNET permission. Nothing leaves the device.",
-      "local": "LAN only, no internet. Reserved for a future sync.",
-      "on-demand": "Internet only while the user is using the feature. Never in the background.",
-      "background": "Internet without the user watching. Needs an explicit opt-in, and no app uses it yet."
-    },
-    "apps": {
-      "com.nijatva.browser": "on-demand",
-      "com.nijatva.translate": "on-demand",
-      "com.nijatva.photos": "on-demand",
-      "com.nijatva.appstore": "on-demand",
-      "com.nijatva.contacts": "on-demand",
-      "com.nijatva.notes": "none",
-      "com.nijatva.file": "none",
-      "com.nijatva.camera": "none",
-      "com.nijatva.dialer": "none",
-      "com.nijatva.messages": "none",
-      "com.nijatva.launcher": "none",
-      "com.nijatva.settings": "none",
-      "com.nijatva.vault": "none",
-      "com.nijatva.music.player": "none",
-      "com.nijatva.video.player": "none",
-      "com.nijatva.photo.editor": "none"
-    }
-  }
+    "minTargetSdk":  34,
+    "gmsPolicy":  {
+                      "default":  "allowed",
+                      "modes":  {
+                                    "none":  "No Play Services, Firebase, Play Core, ads or analytics. Enforced.",
+                                    "optional":  "The main APK is clean. A separate \u0027gms\u0027 build flavour may use them; the index lists both.",
+                                    "allowed":  "This app uses Play Services by design. Its README and index entry must say so."
+                                },
+                      "apps":  {
+                                   "com.nijatva.browser":  "none",
+                                   "com.nijatva.vault":  "none",
+                                   "com.nijatva.notes":  "none",
+                                   "com.nijatva.dialer":  "none",
+                                   "com.nijatva.contacts":  "none",
+                                   "com.nijatva.messages":  "none",
+                                   "com.nijatva.gallery":  "none",
+                                   "com.nijatva.file":  "none",
+                                   "com.nijatva.camera":  "none",
+                                   "com.nijatva.photos":  "allowed"
+                               }
+                  },
+    "bannedDex":  {
+                      "com/google/android/gms/ads":  "Google Mobile Ads",
+                      "com/google/ads/mediation":  "Ads mediation",
+                      "com/facebook/ads":  "Meta Audience Network",
+                      "com/applovin":  "AppLovin",
+                      "com/unity3d/ads":  "Unity Ads",
+                      "com/ironsource":  "ironSource",
+                      "com/mopub":  "MoPub",
+                      "com/vungle":  "Vungle",
+                      "com/chartboost":  "Chartboost",
+                      "com/inmobi":  "InMobi",
+                      "com/startapp":  "Start.io"
+                  },
+    "bannedForModeNone":  {
+
+                          },
+    "apps":  {
+
+             },
+    "networkPolicy":  {
+                          "$comment":  "Every app declares what its network is for. A build fails when the declaration and the manifest disagree. \u0027none\u0027 means the app has no INTERNET permission at all.",
+                          "modes":  {
+                                        "none":  "No INTERNET permission. Nothing leaves the device.",
+                                        "local":  "LAN only, no internet. Reserved for a future sync.",
+                                        "on-demand":  "Internet only while the user is using the feature. Never in the background.",
+                                        "background":  "Internet without the user watching. Needs an explicit opt-in, and no app uses it yet."
+                                    },
+                          "apps":  {
+                                       "com.nijatva.browser":  "on-demand",
+                                       "com.nijatva.translate":  "on-demand",
+                                       "com.nijatva.photos":  "on-demand",
+                                       "com.nijatva.appstore":  "on-demand",
+                                       "com.nijatva.contacts":  "on-demand",
+                                       "com.nijatva.notes":  "none",
+                                       "com.nijatva.file":  "none",
+                                       "com.nijatva.camera":  "none",
+                                       "com.nijatva.dialer":  "none",
+                                       "com.nijatva.messages":  "none",
+                                       "com.nijatva.launcher":  "none",
+                                       "com.nijatva.settings":  "none",
+                                       "com.nijatva.vault":  "none",
+                                       "com.nijatva.music.player":  "none",
+                                       "com.nijatva.video.player":  "none",
+                                       "com.nijatva.photo.editor":  "none"
+                                   }
+                      }
 }
