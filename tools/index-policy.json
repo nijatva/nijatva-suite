@@ -16,7 +16,8 @@
       "com.nijatva.messages": "none",
       "com.nijatva.gallery": "none",
       "com.nijatva.file": "none",
-      "com.nijatva.camera": "none"
+      "com.nijatva.camera": "none",
+      "com.nijatva.photos": "allowed"
     }
   },
   "bannedDex": {
