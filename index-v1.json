@@ -92,6 +92,24 @@
     },
     {
       "categories": [],
+      "issueTracker": "https://github.com/nijatva/nijatva-photos/issues",
+      "license": "GPL-3.0-or-later",
+      "localized": {
+        "en-US": {
+          "description": "",
+          "name": "Photos",
+          "summary": ""
+        }
+      },
+      "name": "Photos",
+      "packageName": "com.nijatva.photos",
+      "sourceCode": "https://github.com/nijatva/nijatva-photos",
+      "suggestedVersionCode": 6,
+      "suggestedVersionName": "1.2.6",
+      "summary": ""
+    },
+    {
+      "categories": [],
       "issueTracker": "https://github.com/nijatva/nijatva-notes/issues",
       "license": "GPL-3.0-or-later",
       "localized": {
@@ -316,6 +334,52 @@
         "versionName": "1.6.0"
       }
     ],
+    "com.nijatva.photos": [
+      {
+        "added": 1798201879,
+        "apkName": "com.nijatva.photos_6.apk",
+        "apkUrl": "https://github.com/nijatva/nijatva-photos/releases/download/v1.2.6/NijatvaPhotos-1.2.6.apk",
+        "hash": "f59613efc7fa0b78aa07391973ec4f24d6ec6693451e808483d07706df07794a",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "com.nijatva.photos",
+        "sig": "a57ae4b819c190eecd710c0a37e078e3052198c6ae795ac03057237c9f81a6ce",
+        "signer": "CN=Nijatva, O=Nijatva, L=India, C=IN",
+        "size": 167522730,
+        "targetSdkVersion": 34,
+        "uses-permission": [
+          {
+            "name": "android.permission.READ_MEDIA_IMAGES"
+          },
+          {
+            "name": "android.permission.READ_MEDIA_VIDEO"
+          },
+          {
+            "name": "android.permission.READ_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "com.nijatva.photos.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          }
+        ],
+        "versionCode": 6,
+        "versionName": "1.2.6"
+      }
+    ],
     "in.nijatva.notes": [
       {
         "added": 1798200317,
@@ -341,7 +405,7 @@
     "description": "Local-first Android apps. No Google Play Services.",
     "maxAge": 0,
     "name": "Nijatva",
-    "timestamp": 1798200507892,
+    "timestamp": 1798367399057,
     "version": 1
   }
 }
